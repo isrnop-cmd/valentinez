@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Be My Valentine ❤️</title>
+  <style>
+    :root{
+      --pink1:#ff9a9e;
+      --pink2:#fad0c4;
+      --hot:#ff4d6d;
+      --card:#ffffff;
+      --shadow: rgba(0,0,0,0.18);
+    }
+
+    *{box-sizing:border-box;}
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 10% 10%, #ffe5ea, transparent 60%),
+                  radial-gradient(1200px 800px at 90% 20%, #ffe6d8, transparent 55%),
+                  linear-gradient(135deg, var(--pink1), var(--pink2));
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    /* floating soft glow */
+    .glow {
+      position: fixed;
+      inset: -40vmax;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 77, 109, 0.18), transparent 40%),
+                  radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.20), transparent 45%),
+                  radial-gradient(circle at 60% 20%, rgba(255, 170, 200, 0.18), transparent 35%);
+      filter: blur(20px);
+      animation: drift 10s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes drift{
+      from{ transform: translate3d(-2%, -1%, 0) scale(1.02); }
+      to{ transform: translate3d(2%, 1%, 0) scale(1.06); }
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      width: min(680px, 92vw);
+      background: var(--card);
+      border-radius: 24px;
+      box-shadow: 0 24px 60px var(--shadow);
+      padding: 28px 22px 22px;
+      text-align: center;
+      backdrop-filter: blur(6px);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 77, 109, 0.08);
+      color: #b4122f;
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 8px 0 6px;
+      font-size: clamp(26px, 4vw, 38px);
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      margin: 0 0 16px;
+      color: #5e5e5e;
+      font-size: 16px;
+      line-height: 1.45;
+    }
+
+    /* photo strip */
+    .photos{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 16px 0 18px;
+    }
+    .photo{
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      background: #f6f6f6;
+      position: relative;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.10);
+    }
+    .photo img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.02);
+    }
+    .photo::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: radial-gradient(500px 280px at 30% 15%, rgba(255,255,255,0.28), transparent 60%),
+                  linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.10));
+      pointer-events:none;
+    }
+
+    .buttons {
+      position: relative;
+      height: 120px;
+      margin-top: 4px;
+    }
+
+    button {
+      padding: 12px 28px;
+      font-size: 18px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #yesBtn {
+      background: var(--hot);
+      color: white;
+      margin-right: 18px;
+      transform-origin: center;
+      box-shadow: 0 14px 28px rgba(255,77,109,0.32);
+    }
+    #yesBtn:active{ transform: scale(0.98); }
+
+    #noBtn {
+      background: #e9e9e9;
+      color: #333;
+      position: absolute;
+      left: 58%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 10px 18px rgba(0,0,0,0.10);
+    }
+
+    .success {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 14px 12px;
+      border-radius: 18px;
+      background: rgba(255, 77, 109, 0.08);
+      color: #b4122f;
+      font-weight: 800;
+      font-size: 20px;
+    }
+
+    .success small{
+      display:block;
+      margin-top: 6px;
+      font-weight: 600;
+      color:#5e5e5e;
+      font-size: 14px;
+    }
+
+    /* floating heart particles */
+    .heart {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 16px;
+      height: 16px;
+      transform: translate(-50%, -50%) rotate(45deg);
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.95;
+      filter: drop-shadow(0 10px 18px rgba(255,77,109,0.22));
+      animation: floatUp var(--dur, 3.2s) linear forwards;
+    }
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      background: var(--c, #ff4d6d);
+      border-radius: 50%;
+    }
+    .heart { background: var(--c, #ff4d6d); }
+    .heart::before { left: -8px; top: 0; }
+    .heart::after { left: 0; top: -8px; }
+
+    @keyframes floatUp {
+      0%   { transform: translate(var(--x0, -50%), var(--y0, -50%)) rotate(45deg) scale(var(--s, 1)); opacity: 0; }
+      10%  { opacity: 0.95; }
+      100% { transform: translate(calc(var(--x0, -50%) + var(--dx, 0px)), calc(var(--y0, -50%) - var(--dy, 260px))) rotate(45deg) scale(calc(var(--s, 1) * 0.8)); opacity: 0; }
+    }
+
+    /* subtle pulse on title */
+    .pulse{
+      display:inline-block;
+      animation: titlePulse 1.8s ease-in-out infinite;
+    }
+    @keyframes titlePulse{
+      0%,100%{ transform: translateY(0); }
+      50%{ transform: translateY(-2px); }
+    }
+
+    /* mobile */
+    @media (max-width: 520px){
+      .photos{ grid-template-columns: 1fr; }
+      .buttons{ height: 140px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow"></div>
+
+  <div class="card">
+    <div class="tag">💘 Valentine Mode: ON</div>
+
+    <!-- Change her name here -->
+    <h1 class="pulse">Will you be my Valentine, <span id="herName">Babe</span>? 💌</h1>
+    <p>From your favorite person 😌<br/>I brought the love… and the heart spam.</p>
+
+    <!-- Put 2 photos next to this HTML file, named: photo1.jpg and photo2.jpg
+         You can also rename them and change src below. -->
+    <div class="photos" aria-label="Our photos">
+      <div class="photo"><img src="photo1.jpg" alt="Us photo 1" /></div>
+      <div class="photo"><img src="photo2.jpg" alt="Us photo 2" /></div>
+    </div>
+
+    <div class="buttons" id="btnArea">
+      <button id="yesBtn">YES ❤️</button>
+      <button id="noBtn">No 🙈</button>
+    </div>
+
+    <div class="success" id="successMsg">
+      YAY!! You just made my whole day 😍
+      <small>Happy Valentine’s Day, <span id="herName2">Babe</span> 💖</small>
+    </div>
+  </div>
+
+  <script>
+    // ====== PERSONALIZE ======
+    // Change her name here:
+    const HER_NAME = "<HER NAME HERE>"; // e.g., "Mali" or "Nong" or "May"
+
+    // ====== ELEMENTS ======
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const successMsg = document.getElementById('successMsg');
+    const btnArea = document.getElementById('btnArea');
+
+    const nameEl1 = document.getElementById('herName');
+    const nameEl2 = document.getElementById('herName2');
+
+    if (HER_NAME && HER_NAME !== "<HER NAME HERE>") {
+      nameEl1.textContent = HER_NAME;
+      nameEl2.textContent = HER_NAME;
+    }
+
+    // ====== YES button grows when NO is clicked ======
+    let yesScale = 1;
+
+    function moveNoButton() {
+      const rect = btnArea.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      // keep within container
+      const maxX = rect.width - btnRect.width;
+      const maxY = rect.height - btnRect.height;
+
+      const x = Math.random() * Math.max(0, maxX);
+      const y = Math.random() * Math.max(0, maxY);
+
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+
+      // Make YES button bigger each time NO is clicked
+      yesScale += 0.22;
+      yesBtn.style.transform = `scale(${yesScale})`;
+
+      // Sprinkle hearts for extra "love effect"
+      burstHearts(10);
+    }
+
+    noBtn.addEventListener('click', moveNoButton);
+
+    // ====== HEART EFFECTS ======
+    function rand(min, max){ return Math.random() * (max - min) + min; }
+
+    function spawnHeart(x, y, options = {}){
+      const h = document.createElement('div');
+      h.className = 'heart';
+
+      const colors = ['#ff4d6d', '#ff6b98', '#ff2e63', '#ff8fab', '#ff477e'];
+      const c = options.color || colors[Math.floor(Math.random()*colors.length)];
+
+      h.style.setProperty('--c', c);
+      h.style.setProperty('--dur', `${options.dur ?? rand(2.4, 4.0)}s`);
+      h.style.setProperty('--dx', `${options.dx ?? rand(-80, 80)}px`);
+      h.style.setProperty('--dy', `${options.dy ?? rand(220, 360)}px`);
+      h.style.setProperty('--s', `${options.s ?? rand(0.8, 1.4)}`);
+
+      // position
+      h.style.left = `${x}px`;
+      h.style.top = `${y}px`;
+      h.style.setProperty('--x0', '-50%');
+      h.style.setProperty('--y0', '-50%');
+
+      document.body.appendChild(h);
+      h.addEventListener('animationend', () => h.remove());
+    }
+
+    function burstHearts(count = 14){
+      const centerX = window.innerWidth / 2;
+      const centerY = window.innerHeight / 2;
+      for(let i=0;i<count;i++){
+        spawnHeart(
+          centerX + rand(-40, 40),
+          centerY + rand(-10, 60),
+          { dx: rand(-140, 140), dy: rand(220, 420), dur: rand(2.3, 4.3), s: rand(0.7, 1.6) }
+        );
+      }
+    }
+
+    // gentle ambient hearts
+    setInterval(() => {
+      const x = rand(0, window.innerWidth);
+      const y = window.innerHeight + 10;
+      spawnHeart(x, y, { dy: rand(420, 680), dx: rand(-60, 60), dur: rand(3.5, 6.5), s: rand(0.6, 1.3) });
+    }, 650);
+
+    // click anywhere = hearts
+    window.addEventListener('pointerdown', (e) => {
+      // small burst where you click
+      for(let i=0;i<6;i++){
+        spawnHeart(e.clientX + rand(-10, 10), e.clientY + rand(-10, 10), { dx: rand(-90, 90), dy: rand(160, 320), dur: rand(2.1, 3.6), s: rand(0.6, 1.2) });
+      }
+    });
+
+    // ====== YES CLICK ======
+    yesBtn.addEventListener('click', () => {
+      btnArea.style.display = 'none';
+      successMsg.style.display = 'block';
+      burstHearts(40);
+
+      // a second celebratory wave
+      setTimeout(() => burstHearts(28), 420);
+      setTimeout(() => burstHearts(22), 820);
+    });
+
+    // Initial random position for NO button + initial hearts
+    moveNoButton();
+    setTimeout(() => burstHearts(12), 250);
+  </script>
+</body>
+</html>
